@@ -1,0 +1,22 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "development:1.2.7",
+  "base_commit_sha": "cdaef838df01221bb566dd1a1fc400188a3d57aa",
+  "prompts": {
+    "8afb733ac51e73ca": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f4867-d30d-7de3-857f-9be5eb5da5c4",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Divya",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 5,
+      "accepted_lines": 0,
+      "overriden_lines": 0,
+      "messages_url": "http://localhost:4000/cas/0a2eda8a027d5461389b278a3f72624e9c49638750ad344ba6de459914684de5"
+    }
+  }
+}
