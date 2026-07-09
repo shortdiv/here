@@ -9,6 +9,6 @@ pub fn run(allocator: std.mem.Allocator, io: std.Io, stdout: anytype) !void {
         allocator.free(result.stderr);
     }
 
-    try stdout.print("stdout: {s}", .{result.stdout});
+    try stdout.print("{s}", .{result.stdout});
     // std.log.info("stderr: {s}", .{result.stderr});
 }
