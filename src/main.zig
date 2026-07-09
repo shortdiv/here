@@ -1,4 +1,6 @@
 const std = @import("std");
+const ports = @import("ports.zig");
+
 const Command = enum { detect, ports };
 
 pub fn main(init: std.process.Init) !void {
@@ -23,10 +25,9 @@ pub fn main(init: std.process.Init) !void {
     };
 
     switch (command) {
-        .detect => std.debug.print("detect\n", .{}),
-        .ports => std.debug.print("ports\n", .{}),
+        .detect => try stdout.print("detect\n", .{}),
+        .ports => try ports.run(allocator, init.io, stdout),
     }
 
-    try stdout.print("\n", .{});
     try stdout.flush();
 }
