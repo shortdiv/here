@@ -1,8 +1,32 @@
 const std = @import("std");
-const Io = std.Io;
+const Command = enum { detect, ports };
 
-//define a cli
 pub fn main(init: std.process.Init) !void {
-    const io = init.io;
-    try std.Io.File.stdout().writeStreamingAll(io, "Hello World\n");
+    const allocator = init.arena.allocator();
+
+    var args = try init.minimal.args.iterateAllocator(allocator);
+    defer args.deinit();
+    _ = args.next();
+
+    var stdout_buffer: [256]u8 = undefined;
+    var stdout_writer = std.Io.File.stdout().writer(init.io, &stdout_buffer);
+    const stdout = &stdout_writer.interface;
+
+    const raw_command = args.next() orelse {
+        std.debug.print("missing command\n", .{});
+        return;
+    };
+
+    const command = std.meta.stringToEnum(Command, raw_command) orelse {
+        std.debug.print("unknown command: {s}\n", .{raw_command});
+        return;
+    };
+
+    switch (command) {
+        .detect => std.debug.print("detect\n", .{}),
+        .ports => std.debug.print("ports\n", .{}),
+    }
+
+    try stdout.print("\n", .{});
+    try stdout.flush();
 }
