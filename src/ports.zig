@@ -65,5 +65,5 @@ fn buildArgv(allocator: std.mem.Allocator, options: Options) ![]const []const u8
         else
             "-iTCP";
 
-    return &[_][]const u8{ "lsof", port_arg, "-sTCP:LISTEN" };
+    return try allocator.dupe([]const u8, &.{ "lsof", port_arg, "-sTCP:LISTEN" });
 }
