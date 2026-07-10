@@ -1,0 +1,38 @@
+src/ports.zig
+  1221678df132138b 5-7,10,13,49-50,53-57,59-61,63-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "development:1.2.7",
+  "base_commit_sha": "725e824ed961528755959116c3cb66efbc9f0904",
+  "prompts": {
+    "1221678df132138b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f4878-4492-7d42-9762-f5569dd023dc",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Divya",
+      "messages": [],
+      "total_additions": 25,
+      "total_deletions": 16,
+      "accepted_lines": 20,
+      "overriden_lines": 2,
+      "messages_url": "http://localhost:4000/cas/c0590f5e64066576f3393109e26ead65c8b002fedf64c49cb36b5f7768d64bb7"
+    },
+    "8afb733ac51e73ca": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f4867-d30d-7de3-857f-9be5eb5da5c4",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Divya",
+      "messages": [],
+      "total_additions": 2,
+      "total_deletions": 2,
+      "accepted_lines": 0,
+      "overriden_lines": 2,
+      "messages_url": "http://localhost:4000/cas/3bc7ea3e04668deb15e17efd7b6d14b9422f8d8ea758c3f9f35be2c61bcd1341"
+    }
+  }
+}
