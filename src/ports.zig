@@ -8,16 +8,9 @@ const Options = struct {
 
 pub fn run(allocator: std.mem.Allocator, io: std.Io, stdout: anytype, stderr: anytype, args: anytype) !void {
     const options = try parseArgs(args, stderr);
+    const argv = try buildArgv(allocator, options);
 
-    const port_arg =
-        if (options.port) |port|
-            try std.fmt.allocPrint(allocator, "-iTCP:{d}", .{port})
-        else
-            "-iTCP";
-
-    const argv = [_][]const u8{ "lsof", port_arg, "-sTCP:LISTEN" };
-
-    const result = try std.process.run(allocator, io, .{ .argv = &argv });
+    const result = try std.process.run(allocator, io, .{ .argv = argv });
 
     switch (result.term) {
         .exited => |code| {
@@ -63,4 +56,14 @@ fn parseArgs(args: anytype, stderr: anytype) !Options {
         };
     }
     return Options{ .port = port_num };
+}
+
+fn buildArgv(allocator: std.mem.Allocator, options: Options) ![]const []const u8 {
+    const port_arg =
+        if (options.port) |port|
+            try std.fmt.allocPrint(allocator, "-iTCP:{d}", .{port})
+        else
+            "-iTCP";
+
+    return &[_][]const u8{ "lsof", port_arg, "-sTCP:LISTEN" };
 }
