@@ -2,22 +2,15 @@ const std = @import("std");
 
 const Error = error{ LsofFailed, LsofTerminated, LsofUnknownExit };
 
-pub fn run(allocator: std.mem.Allocator, io: std.Io, stdout: anytype, stderr: anytype, args: anytype) !void {
-    const raw_flag: []const u8 = args.next() orelse "help";
-    var port_num: ?u16 = null;
+const Options = struct {
+    port: ?u16 = null,
+};
 
-    if (std.mem.eql(u8, raw_flag, "--port")) {
-        const raw_port = args.next() orelse {
-            try stderr.print("missing port value\n", .{});
-            return;
-        };
-        port_num = std.fmt.parseInt(u16, raw_port, 10) catch {
-            try stderr.print("invalid port: {s}\n", .{raw_port});
-            return;
-        };
-    }
+pub fn run(allocator: std.mem.Allocator, io: std.Io, stdout: anytype, stderr: anytype, args: anytype) !void {
+    const options = try parseArgs(args, stderr);
+
     const port_arg =
-        if (port_num) |port|
+        if (options.port) |port|
             try std.fmt.allocPrint(allocator, "-iTCP:{d}", .{port})
         else
             "-iTCP";
@@ -52,4 +45,22 @@ pub fn run(allocator: std.mem.Allocator, io: std.Io, stdout: anytype, stderr: an
     }
 
     try stdout.print("{s}", .{result.stdout});
+}
+
+fn parseArgs(args: anytype, stderr: anytype) !Options {
+    const PortErrors = error{ MissingPort, InvalidPort };
+    const raw_flag = args.next() orelse return Options{};
+    var port_num: ?u16 = null;
+
+    if (std.mem.eql(u8, raw_flag, "--port")) {
+        const raw_port = args.next() orelse {
+            try stderr.print("missing port value\n", .{});
+            return PortErrors.MissingPort;
+        };
+        port_num = std.fmt.parseInt(u16, raw_port, 10) catch {
+            try stderr.print("invalid port: {s}\n", .{raw_port});
+            return PortErrors.InvalidPort;
+        };
+    }
+    return Options{ .port = port_num };
 }
