@@ -1,0 +1,24 @@
+src/ports.zig
+  8afb733ac51e73ca 11,60-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "development:1.2.7",
+  "base_commit_sha": "564ccb3a0d6f80ba926ef4509169b685c0fa64cd",
+  "prompts": {
+    "8afb733ac51e73ca": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f4867-d30d-7de3-857f-9be5eb5da5c4",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Divya",
+      "messages": [],
+      "total_additions": 11,
+      "total_deletions": 8,
+      "accepted_lines": 10,
+      "overriden_lines": 1,
+      "messages_url": "http://localhost:4000/cas/d0897838a165b2828d0a549ed9a1e97ea81a6c4c6afb83887e7777993809b9dd"
+    }
+  }
+}
